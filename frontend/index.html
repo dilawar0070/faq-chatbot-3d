@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aetheris Cyber-Assistant // FAQ Bot</title>
+  <!-- Google Fonts: Orbitron (scifi headers), Rajdhani (tech labels), Inter (readability body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background 3D Canvas -->
+  <div id="canvas-container"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <!-- HUD Interface Grid -->
+  <div class="hud-container">
+    
+    <!-- Top Bar -->
+    <header class="hud-header">
+      <div class="header-logo">
+        <i class="fa-solid fa-atom pulse-cyan"></i>
+        <span>AETHERIS // DYNAMICS</span>
+      </div>
+      <div class="system-status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">NEURAL CONNECTION: ONLINE</span>
+      </div>
+      <div class="audio-controls">
+        <button id="sound-toggle-btn" class="hud-btn-small" title="Toggle Synthesized Audio">
+          <i class="fa-solid fa-volume-xmark" id="sound-icon"></i>
+          <span>AUDIO FX: OFF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="hud-main">
+      
+      <!-- Left Panel: NLP Diagnostics & Specs -->
+      <aside class="hud-panel left-panel">
+        <div class="panel-header">
+          <i class="fa-solid fa-microchip text-cyan"></i>
+          <h2>SYSTEM DIAGNOSTICS</h2>
+        </div>
+        
+        <div class="panel-body">
+          <div class="diag-group">
+            <span class="diag-label">NLP MATCHING ENGINE</span>
+            <div class="diag-value font-tech text-cyan" id="diag-engine">TF-IDF Vectorizer</div>
+          </div>
+          
+          <div class="diag-group">
+            <span class="diag-label">NLP SIMILARITY SCORE</span>
+            <div class="diag-progress-container">
+              <div class="diag-progress-bar" id="similarity-progress" style="width: 0%;"></div>
+            </div>
+            <div class="diag-row">
+              <span class="diag-value font-tech" id="similarity-text">0.0%</span>
+              <span class="diag-subtext text-gray">THRESHOLD: 25.0%</span>
+            </div>
+          </div>
+
+          <div class="diag-group">
+            <span class="diag-label">3D CORE TEMPERATURE</span>
+            <div class="diag-row">
+              <span class="diag-value font-tech text-orange" id="temp-value">34.2 °C</span>
+              <span class="diag-subtext text-green">STABLE</span>
+            </div>
+          </div>
+
+          <div class="diag-group">
+            <span class="diag-label">DRONE NEURAL STATE</span>
+            <div class="state-indicator" id="drone-state-indicator">
+              <span class="state-dot blue" id="state-dot"></span>
+              <span class="state-label font-tech text-cyan" id="state-label">IDLE_LISTEN</span>
+            </div>
+          </div>
+          
+          <hr class="panel-divider">
+
+          <div class="quick-topics-section">
+            <span class="diag-label font-bold text-cyan"><i class="fa-solid fa-cubes"></i> PRODUCT CATEGORIES</span>
+            <div class="category-list" id="category-filter-list">
+              <button class="category-tag active" data-category="All">All Items</button>
+              <button class="category-tag" data-category="General">General Info</button>
+              <button class="category-tag" data-category="Quantum Portal Key">Portal Key</button>
+              <button class="category-tag" data-category="GravBoots">GravBoots</button>
+              <button class="category-tag" data-category="Chrono-Dial">Chrono-Dial</button>
+              <button class="category-tag" data-category="Cyber-Companion">Cyber-Pet</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer font-tech">
+          <span>COSMIC TIMELINE: ALPHA-12</span>
+          <span>V1.0.9</span>
+        </div>
+      </aside>
+
+      <!-- Center: 3D Assistant Controls Display -->
+      <main class="hud-center">
+        <div class="assistant-instructions">
+          <p><i class="fa-solid fa-arrows-to-eye"></i> Left Click + Drag to ROTATE Drone</p>
+          <p><i class="fa-solid fa-magnifying-glass-arrows-rotate"></i> Right Click / Scroll to ZOOM</p>
+        </div>
+      </main>
+
+      <!-- Right Panel: Chat Interface -->
+      <section class="hud-panel right-panel">
+        <div class="panel-header">
+          <i class="fa-solid fa-comments text-cyan"></i>
+          <h2>CYBER-ASSISTANT CHAT</h2>
+        </div>
+
+        <div class="chat-messages" id="chat-messages-container">
+          <!-- Welcome Message -->
+          <div class="message-wrapper assistant">
+            <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="message-bubble">
+              <div class="message-meta">SYSTEM // AETHERIS_COMPANION</div>
+              <p>Greetings, Operator. I am the Aetheris cybernetic service drone. I can answer your queries regarding our advanced product line, warranty options, shipping coordinates, or safety regulations. How may I assist your timeline today?</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+          <div id="typing-indicator" class="typing-indicator hidden">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span class="typing-label">Analyzing input...</span>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <input type="text" id="chat-input" placeholder="Transmit query to Cyber-Assistant..." autocomplete="off" maxlength="200">
+            <button type="submit" class="send-btn" id="send-button" title="Send Transmit">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Panel: Quick FAQs / Suggestion Carousel -->
+    <footer class="hud-footer">
+      <div class="faq-drawer-title">
+        <i class="fa-solid fa-circle-question text-cyan"></i>
+        <span>SUGGESTED ENQUIRIES (CLICK TO SUBMIT)</span>
+      </div>
+      <div class="faq-suggestions-carousel" id="faq-suggestions">
+        <!-- Dynamically populated -->
+        <div class="carousel-loading">Connecting to database...</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Audio Initial Consent Dialog -->
+  <div id="audio-consent-modal" class="modal hidden">
+    <div class="modal-content glass">
+      <h3>Initialize Cyber-Assistant Audio?</h3>
+      <p>This application synthesizes sci-fi sound effects and interface feedback in real-time using your browser's Web Audio API. Would you like to enable the audio matrix?</p>
+      <div class="modal-buttons">
+        <button id="enable-audio-btn" class="hud-btn font-tech text-cyan">ENABLE AUDIO MATRIX</button>
+        <button id="disable-audio-btn" class="hud-btn secondary font-tech">LEAVE MUTED</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- OrbitControls -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- Application logic -->
+  <script src="app.js"></script>
+</body>
+</html>

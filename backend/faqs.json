@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "question": "What is Aetheris Dynamics?",
+    "answer": "Aetheris Dynamics is a pioneer in multiversal engineering, anti-gravity propulsion, and cybernetic pet integration. We craft futuristic gadgets designed to elevate everyday timeline navigation, specializing in sub-space communications, local time-dilation, and dimensional transit.",
+    "category": "General",
+    "tags": ["about", "company", "who are you", "aetheris"]
+  },
+  {
+    "id": 2,
+    "question": "How does the Quantum Portal Key (QPK) work?",
+    "answer": "The Quantum Portal Key (QPK) utilizes Micro-Singularity Folding technology. By targeting coordinates in a parallel dimension or secondary location, it folds local space-time to create a localized Einstein-Rosen bridge (wormhole) allowing instant passage. Please avoid opening portals inside solid concrete.",
+    "category": "Quantum Portal Key",
+    "tags": ["portal", "qpk", "wormhole", "teleport", "how it works"]
+  },
+  {
+    "id": 3,
+    "question": "Is there a weight limit for the Gravity-Defying Boots (GravBoots)?",
+    "answer": "Yes, the standard GravBoots (Mark IV) support a maximum anti-gravity cargo weight of 180 kilograms (approx. 400 lbs) per pair. Exceeding this limit will trigger a gradual altitude descent rather than sudden failure, slowly lowering you back to the planet's gravitational core.",
+    "category": "GravBoots",
+    "tags": ["gravity", "boots", "shoes", "weight limit", "heavy", "capacity"]
+  },
+  {
+    "id": 4,
+    "question": "How do I charge my Gravity-Defying Boots?",
+    "answer": "GravBoots charge automatically through kinetic stride conversion—meaning the more you walk or float, the more energy they generate. Alternatively, you can use the wireless magnetic induction pad included in your toolkit. A full induction charge takes about 45 standard planetary minutes.",
+    "category": "GravBoots",
+    "tags": ["charge", "battery", "power", "kinetic", "recharge"]
+  },
+  {
+    "id": 5,
+    "question": "Can the Chrono-Dial actually send me back in time?",
+    "answer": "No. The Chrono-Dial is a localized time-dilation device. It slows down time relative to your surrounding environment (up to a 10:1 ratio), allowing you to react faster or enjoy long weekends. It does NOT support backward time travel due to chronological grandfather paradox restrictions and Temporal Bureau laws.",
+    "category": "Chrono-Dial",
+    "tags": ["chrono", "dial", "time travel", "past", "slow down", "dilation"]
+  },
+  {
+    "id": 6,
+    "question": "What does it mean if my Cyber-Companion's eye is flashing amber?",
+    "answer": "An amber flashing eye on your Cyber-Companion (robotic pet) indicates that its sub-space neural matrix is desynchronized. This is usually caused by proximity to strong magnetospheres or electromagnetic fields. Simply press the reset pin behind its left audio-sensor for 5 seconds to run a quantum auto-calibration.",
+    "category": "Cyber-Companion",
+    "tags": ["cyber-companion", "pet", "dog", "amber", "light", "flashing", "yellow", "fix"]
+  },
+  {
+    "id": 7,
+    "question": "Do I need to feed my Cyber-Companion biological food?",
+    "answer": "Absolutely not! Cyber-Companions run on standard sub-atomic batteries and charge via ambient electromagnetic radiation. Feeding them biological food will damage their internal gears and void the warranty. They do, however, appreciate 'digital biscuits' loaded via the Aetheris mobile app.",
+    "category": "Cyber-Companion",
+    "tags": ["feed", "food", "eat", "battery", "cyber-companion"]
+  },
+  {
+    "id": 8,
+    "question": "What is your shipping policy across parallel dimensions?",
+    "answer": "We offer standard dimensional shipping across all approved timelines in the Alpha, Gamma, and Theta branches. Delivery typically takes 2 to 3 local business days. Please note that shipping to timelines with inverted physics or temporal turbulence may incur surcharge fees and occasional micro-delay anomalies.",
+    "category": "Shipping",
+    "tags": ["shipping", "delivery", "dimensions", "multiverse", "timeline", "delay"]
+  },
+  {
+    "id": 9,
+    "question": "Can I return a malfunctioning Quantum Portal Key?",
+    "answer": "Yes, returns are accepted within 30 solar cycles. However, due to multiversal environmental safety codes, malfunctioning Portal Keys MUST be packed inside the static-damping foil bag provided in your original shipping container. This prevents accidental wormhole generation during transit.",
+    "category": "Returns",
+    "tags": ["return", "refund", "warranty", "broken", "faulty", "portal"]
+  },
+  {
+    "id": 10,
+    "question": "Does the Sub-Space Communicator work in deep space or hyperspace?",
+    "answer": "Yes! The Sub-Space Communicator operates using quantum-entangled tachyons that traverse sub-space directly. Unlike radio waves, it has zero signal degradation over light-years and works perfectly inside deep space, nebulae, and hyperspace lanes. Connection latency remains a constant 0ms.",
+    "category": "Sub-Space Communicator",
+    "tags": ["communicator", "radio", "signal", "space", "hyperspace", "zero latency"]
+  },
+  {
+    "id": 11,
+    "question": "Are Aetheris products safe for children?",
+    "answer": "Most of our lifestyle products, like GravBoots and Cyber-Companions, are safe for ages 8 and up. However, the Quantum Portal Key should not be handled by children under 12 without synthetic-parental oversight, as dimensional shifts can lead to temporary quantum displacement or spatial disorientation.",
+    "category": "General",
+    "tags": ["kids", "children", "safety", "age limit", "dangerous"]
+  },
+  {
+    "id": 12,
+    "question": "What warranty covers Aetheris Dynamics products?",
+    "answer": "All Aetheris Dynamics products come with a 5-millennium warranty or 1 timeline lifespan (whichever comes first). The warranty covers manufacturing defects, dimensional fading, and anti-matter leaks. It does not cover damage caused by black hole proximity, paradoxes, or unauthorized timeline modifications.",
+    "category": "General",
+    "tags": ["warranty", "guarantee", "repair", "break", "fix", "timeline"]
+  }
+]
